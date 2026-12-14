@@ -1,7 +1,7 @@
 ---
 import { business, quoteJobTypes } from "../data/content";
 
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
 ---
 
 <section id="contact" class="py-16 md:py-20">
@@ -9,6 +9,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
     <h2 class="section-heading">Let's take care of your home.</h2>
     <p class="section-subheading">
       Have a question or a project in mind? Call, text, or leave a message. Fields marked * are required.
+      {!web3formsKey && "Both forms open a draft in your email app. Review it and press Send there."}
     </p>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-3">
@@ -38,7 +39,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 
       <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm lg:col-span-1">
         <h3 class="font-semibold text-gray-900">Contact Form</h3>
-        <form id="contact-form" class="mt-4 space-y-4">
+        <form method="post" data-email={business.email} id="contact-form" class="mt-4 space-y-4">
           <input type="hidden" name="access_key" value={web3formsKey} />
           <input type="hidden" name="subject" value="Website Contact Form - Spigelmyer Plumbing" />
           <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
@@ -60,14 +61,14 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
             <textarea id="contact-message" name="message" rows="4" required class="form-input"></textarea>
           </div>
           <div id="contact-result" role="status" aria-live="polite" class="hidden rounded-lg p-3 text-sm"></div>
-          <button type="submit" class="btn-primary w-full">Send Message</button>
+          <button type="submit" class="btn-primary w-full">{web3formsKey ? "Send Message" : "Open Email Draft"}</button>
         </form>
       </div>
 
       <div class="rounded-xl border-2 border-brand-orange/30 bg-orange-50 p-6 shadow-sm lg:col-span-1">
         <h3 class="font-semibold text-gray-900">Request a Quote</h3>
         <p class="mt-1 text-sm text-gray-600">Tell us about your project and we'll get back to you.</p>
-        <form id="quote-form" class="mt-4 space-y-4">
+        <form method="post" data-email={business.email} id="quote-form" class="mt-4 space-y-4">
           <input type="hidden" name="access_key" value={web3formsKey} />
           <input type="hidden" name="subject" value="Quote Request - Spigelmyer Plumbing" />
           <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
@@ -96,7 +97,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
             <textarea id="quote-description" name="message" rows="3" required class="form-input" placeholder="Brief description of your project or issue"></textarea>
           </div>
           <div id="quote-result" role="status" aria-live="polite" class="hidden rounded-lg p-3 text-sm"></div>
-          <button type="submit" class="btn-primary w-full">Request Quote</button>
+          <button type="submit" class="btn-primary w-full">{web3formsKey ? "Request Quote" : "Open Email Draft"}</button>
         </form>
       </div>
     </div>
@@ -112,11 +113,21 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
       e.preventDefault();
       const accessKey = (form.querySelector('[name="access_key"]') as HTMLInputElement)?.value;
       if (!accessKey) {
+        const fields = new FormData(form);
+        const subject = encodeURIComponent(String(fields.get("subject")));
+        const lines = ["name", "phone", "email", "job_type", "message"]
+          .filter((key) => fields.get(key))
+          .map((key) => {
+            const input = form.elements.namedItem(key) as HTMLInputElement;
+            const label = input.labels?.[0]?.textContent?.replace(" *", "") ?? key;
+            return label + ": " + fields.get(key);
+          });
+        const body = encodeURIComponent(lines.join("\r\n"));
         if (result) {
-          result.className = "rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800";
-          result.textContent = "Form is not configured yet. Please call us directly.";
-          result.classList.remove("hidden");
+          result.className = "rounded-lg bg-gray-50 p-3 text-sm text-brand-blue";
+          result.textContent = "Send the draft in your email app. If it didn't open, email " + form.dataset.email + " directly.";
         }
+        window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
         return;
       }
 

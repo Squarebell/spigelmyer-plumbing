@@ -46,7 +46,7 @@ import { services } from "../data/content";
                 </ul>
               ) : (
                 <p class="text-sm text-gray-600">
-                  Contact us for sales, service, repairs and installation.
+                  Contact us for sales, service, repairs, and installation.
                 </p>
               )}
             </div>
@@ -64,13 +64,12 @@ import { services } from "../data/content";
 
   /* Same size when closed */
   .service-card:not([open]) {
-    height: 7.5rem;
-    overflow: hidden;
+    min-height: 7.5rem;
   }
 
   .service-card:not([open]) .service-card-summary {
     display: flex;
-    height: 100%;
+    min-height: 7.5rem;
     flex-direction: column;
     justify-content: center;
   }

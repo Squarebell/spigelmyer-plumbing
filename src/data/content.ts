@@ -5,7 +5,7 @@ export const business = {
   phoneHref: "tel:+12159329330",
   email: "spigelmyer@gmail.com",
   serviceArea:
-    "Serving Montgomery, and parts of Philadelphia, Chester, and Bucks Counties",
+    "Serving Montgomery County and parts of Philadelphia, Chester, and Bucks counties.",
   tagline: "Installation, Remodeling, Service & Repair",
   counties: [
     "Montgomery County",
@@ -28,7 +28,7 @@ export const navLinks = [
 export const homeHighlights = [
   {
     title: "Bathroom Remodeling",
-    text: "If you are interested in a bathroom remodeling project, we have a great deal of experience in this business. We handle the whole process from rip out to finish. We bring in the pros to do the tile, electric, and any other specialty that is needed. The relationships we have built with our subcontractors allows us to coordinate these jobs seamlessly and make sure you get the highest quality job upon completion.",
+    text: "If you are interested in a bathroom remodeling project, we have a great deal of experience in this business. We handle the whole process from rip out to finish. We bring in the pros to do the tile, electric, and any other specialty that is needed. The relationships we have built with our subcontractors allow us to coordinate these jobs seamlessly and make sure you get the highest quality job upon completion.",
   },
   {
     title: "Tankless Water Heaters",
@@ -40,10 +40,10 @@ export const hero = {
   headline: "Trusted Plumbing & Heating in Plymouth Meeting",
   subheadline: business.serviceArea,
   description:
-    "We are a full service plumbing & heating business. From small repairs to full bathroom remodels — quality work you can trust.",
+    "We are a full-service plumbing & heating business. From small repairs to full bathroom remodels — quality work you can trust.",
   cta: "Call or Text Us",
   intro: [
-    "We are a full service plumbing & heating business. The heating service we offer is for hot water style heating — radiant heat, radiators, baseboard, and boiler installations. We handle all plumbing related services from small jobs such as a toilet repair to a full bathroom remodel.",
+    "We are a full-service plumbing & heating business. The heating service we offer is for hot water style heating — radiant heat, radiators, baseboard, and boiler installations. We handle all plumbing related services from small jobs such as a toilet repair to a full bathroom remodel.",
     homeHighlights[0].text,
     homeHighlights[1].text,
   ],
@@ -52,9 +52,9 @@ export const hero = {
 export const about = {
   title: "About Us",
   paragraphs: [
-    "My name is Brian Spigelmyer and I founded Spigelmyer Plumbing & Heating Inc. in 2006. My father, Bill Spigelmyer, started the Spigelmyer name in the business back in 1981. Growing up in the plumbing business, I began working with my father at a very young age. During this time I learned most of the skills I use today and I was able to earn my Master Plumber license in 2007.",
-    "Before I started full time in the business, I graduated from the University of Pittsburgh with a business degree. I worked in the corporate world for a year and quickly realized that carrying on the family business would be much more rewarding.",
-    "Spigelmyer Plumbing & Heating Inc. takes great pride in the work we do. Every job is done to meet the same high expectations as if we were working on our own house. Our main goal is to provide superior quality, be reliable to our customers, and in turn create the best value in the industry.",
+    "My name is Brian Spigelmyer, and I founded Spigelmyer Plumbing & Heating Inc. in 2006. My father, Bill Spigelmyer, started our family’s plumbing business in 1981. I started working alongside my father when I was young. He taught me most of the skills I use today. In 2007, I earned my master plumber’s license.",
+    "Before joining the business full time, I graduated from the University of Pittsburgh with a business degree. I worked in the corporate world for a year and quickly realized that carrying on the family business would be much more rewarding.",
+    "Spigelmyer Plumbing & Heating Inc. takes great pride in the work we do. We hold ourselves to the same standards in your home as we do in our own. Our goal is to give you lasting value through quality work and dependable service.",
   ],
   highlights: [
     { label: "Family business since", value: "1981" },
@@ -67,14 +67,14 @@ export const about = {
 export const services = [
   {
     title: "Faucets & Fixtures",
-    subtitle: "Sales, Service, Repairs and Installation",
+    subtitle: "Sales, service, repairs, and installation",
     items: [
       "Toilets",
-      "Bidet & Bidet Toilet Seats",
+      "Bidets and Bidet Toilet Seats",
       "Lavatory and Kitchen Faucets",
-      "Lavatory, Kitchen and Laundry sinks",
+      "Lavatory, Kitchen, and Laundry Sinks",
       "Tub and Shower Valves",
-      "Shower Heads, Rain Heads, Body Sprays, Hand Sprays",
+      "Showerheads, Rain Heads, Body Sprays, and Hand Sprays",
       "Whirlpool & Soaking Tubs",
       "Shower Bases",
       "Shower Enclosures",
@@ -86,7 +86,7 @@ export const services = [
     title: "Pumps",
     items: [
       "Primary Sump Pumps",
-      "Water Powered Back-Up Pump Systems",
+      "Water-Powered Backup Pump Systems",
       "Sewer Ejector Pumps",
       "Laundry Pumps",
       "Hot Water Recirculating Pumps",
@@ -97,10 +97,10 @@ export const services = [
     title: "Water Heaters",
     items: [
       "Gas and Electric Units",
-      "Natural Draft, Power Vent and Direct Vent",
-      "Residential Tank Style",
-      "Residential Tankless",
-      "Commercial Tank or Tankless Style",
+      "Natural Draft, Power Vent, and Direct Vent",
+      "Residential Tank Models",
+      "Residential Tankless Models",
+      "Commercial Tank and Tankless Models",
     ],
   },
   {
@@ -116,34 +116,34 @@ export const services = [
     items: [
       "Increase water pressure throughout the home",
       "Replace rusting galvanized piping with copper",
-      "Re-route piping to prevent frozen pipes",
-      "Install new water service from city water main to house",
+      "Reroute piping to prevent frozen pipes",
+      "Install new water service from the city water main to your home",
     ],
   },
   {
     title: "Waste Piping & Repairs",
-    subtitle: "Soil Stack replacement",
+    subtitle: "Soil stack replacement",
     items: [],
   },
   {
     title: "Gas Piping",
     items: [
       "Leak detection and repairs",
-      "Replacement of non-code conforming appliance connectors",
-      "New lines for barbecue grills, fireplaces, cooktops",
+      "Replacement of appliance connectors that do not meet code",
+      "New lines for barbecue grills, fireplaces, and cooktops",
       "Fireplace log lighters",
-      "Fake Log sets",
+      "Gas log sets",
     ],
   },
   {
     title: "Heating",
-    subtitle: "Hot water style heating",
+    subtitle: "Hot water heating",
     items: [
       "Boiler replacement",
-      "Boiler Servicing",
-      "Radiant Heat",
+      "Boiler servicing",
+      "Radiant heat",
       "Installation or replacement of hot water radiators",
-      "High Efficiency boiler installs",
+      "High-efficiency boiler installations",
     ],
   },
 ];
@@ -174,12 +174,12 @@ export const resources = [
   {
     name: "Water Commander",
     url: "https://www.watercommander.com",
-    description: "Water powered backup sump pumps",
+    description: "Water-powered backup sump pumps",
   },
   {
     name: "Ferguson",
     url: "https://www.ferguson.com",
-    description: "Local showroom for bathroom remodel plumbing items",
+    description: "Local showroom for bathroom fixtures",
   },
   {
     name: "Addesso MGW",
@@ -204,7 +204,7 @@ export const resources = [
   {
     name: "Rinnai",
     url: "https://www.rinnai.com",
-    description: "Tankless and boiler options, high efficiency",
+    description: "High-efficiency tankless water heaters and boilers",
   },
   {
     name: "Crown Boiler",

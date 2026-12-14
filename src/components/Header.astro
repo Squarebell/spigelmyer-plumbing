@@ -35,7 +35,7 @@ import { business, navLinks } from "../data/content";
       id="mobile-menu-btn"
       type="button"
       class="rounded-lg p-2 text-gray-700 hover:bg-gray-100 lg:hidden"
-      aria-label="Open menu"
+      aria-label="Menu"
       aria-expanded="false" aria-controls="mobile-menu"
     >
       <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -73,6 +73,13 @@ import { business, navLinks } from "../data/content";
   btn?.addEventListener("click", () => {
     const open = menu?.classList.toggle("hidden") === false;
     btn.setAttribute("aria-expanded", String(open));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && btn?.getAttribute("aria-expanded") === "true") {
+      btn.click();
+      btn.focus();
+    }
   });
 
   document.querySelectorAll(".mobile-nav-link").forEach((link) => {
