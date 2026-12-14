@@ -1,4 +1,7 @@
 # Spigelmyer Plumbing & Heating
+
+## [View the live website on GitHub Pages →](https://squarebell.github.io/spigelmyer-plumbing/)
+
 Astro website with Tailwind CSS. Business content lives in src/data/content.ts, sections in src/components, and shared styles in src/styles/global.css.
 
 ## Development
