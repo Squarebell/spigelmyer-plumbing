@@ -28,10 +28,6 @@ body {
   @apply inline-flex items-center justify-center rounded-lg bg-brand-orange px-6 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-brand-orange-dark focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2;
 }
 
-.btn-secondary {
-  @apply inline-flex items-center justify-center rounded-lg border-2 border-brand-blue bg-white px-6 py-3 text-base font-semibold text-brand-blue transition hover:bg-brand-blue hover:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2;
-}
-
 .form-input {
   @apply w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 shadow-sm transition focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20;
 }
@@ -47,7 +43,7 @@ p { line-height: 1.75; }
 :focus-visible { outline: 3px solid #a84226; outline-offset: 5px; }
 .section-heading { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 500; color: #213f4d; }
 .section-subheading { max-width: 44rem; }
-.btn-primary, .btn-secondary { min-height: 48px; border-radius: 5px; }
+.btn-primary { min-height: 48px; border-radius: 5px; }
 .form-input { background: white; font-size: 1rem; }
 .eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; color: #795640; }
 .home-hero { max-width: 1440px; margin: auto; display: grid; grid-template-columns: 1.05fr 1fr; padding: 52px 5% 60px; gap: 6%; align-items: center; color: #213f4d; }

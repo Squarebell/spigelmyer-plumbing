@@ -1,18 +1,10 @@
 export const business = {
   name: "Spigelmyer Plumbing & Heating Inc.",
-  shortName: "Spigelmyer Plumbing",
   phone: "(215) 932-9330",
   phoneHref: "tel:+12159329330",
   email: "spigelmyer@gmail.com",
   serviceArea:
     "Serving Montgomery County and parts of Philadelphia, Chester, and Bucks counties.",
-  tagline: "Installation, Remodeling, Service & Repair",
-  counties: [
-    "Montgomery County",
-    "Philadelphia County (parts)",
-    "Chester County (parts)",
-    "Bucks County (parts)",
-  ],
 };
 
 export const navLinks = [
@@ -24,30 +16,6 @@ export const navLinks = [
   { label: "Resources", href: "/#resources" },
   { label: "Contact", href: "/#contact" },
 ];
-
-export const homeHighlights = [
-  {
-    title: "Bathroom Remodeling",
-    text: "If you are interested in a bathroom remodeling project, we have a great deal of experience in this business. We handle the whole process from rip out to finish. We bring in the pros to do the tile, electric, and any other specialty that is needed. The relationships we have built with our subcontractors allow us to coordinate these jobs seamlessly and make sure you get the highest quality job upon completion.",
-  },
-  {
-    title: "Tankless Water Heaters",
-    text: "Tankless water heaters have also become a big part of our business in the last few years. This technology has been used in Europe and Asia for years and is now becoming very popular in the US due to increasing energy costs. Tankless systems are good for the environment and offer energy savings. We are certified installers for tankless water heaters and have many years of experience installing them.",
-  },
-];
-
-export const hero = {
-  headline: "Trusted Plumbing & Heating in Plymouth Meeting",
-  subheadline: business.serviceArea,
-  description:
-    "We are a full-service plumbing & heating business. From small repairs to full bathroom remodels — quality work you can trust.",
-  cta: "Call or Text Us",
-  intro: [
-    "We are a full-service plumbing & heating business. The heating service we offer is for hot water style heating — radiant heat, radiators, baseboard, and boiler installations. We handle all plumbing related services from small jobs such as a toilet repair to a full bathroom remodel.",
-    homeHighlights[0].text,
-    homeHighlights[1].text,
-  ],
-};
 
 export const about = {
   title: "About Us",
@@ -147,8 +115,6 @@ export const services = [
     ],
   },
 ];
-
-export const serviceCategories = services;
 
 export const resources = [
   {
