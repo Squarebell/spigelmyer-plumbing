@@ -201,7 +201,6 @@ export const partnerLogos = partners.map((partner) => ({
   alt: partner.name,
 }));
 
-export const heroImage = "/images/home/bathroom-11.jpg";
 
 export const galleryCategories = [
   {

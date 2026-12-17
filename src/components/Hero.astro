@@ -1,6 +1,19 @@
 ---
 import { sitePath } from "../data/site-path";
-import { business, heroImage } from "../data/content";
+import { business } from "../data/content";
+import { categories } from "../data/gallery";
+
+const photos = categories.flatMap(({ id, title, images }) =>
+  images.map(image => ({ ...image, id, title }))
+);
+function takePhoto(category: string) {
+  if (!photos.length) return;
+  const index = photos.findIndex(photo => photo.id === category);
+  return photos.splice(Math.max(0, index), 1)[0];
+}
+
+const hero = takePhoto("bathrooms");
+const cards = [takePhoto("bathrooms"), takePhoto("heating")];
 ---
 <section id="home" class="home-hero">
 <div class="hero-copy"><p class="eyebrow">Plymouth Meeting & surrounding communities</p>
@@ -9,14 +22,18 @@ import { business, heroImage } from "../data/content";
 <div class="hero-actions"><a href="#contact" class="btn-primary">Tell us about your project <span aria-hidden="true" class="link-arrow">&nearr;</span></a><a href={business.phoneHref} class="hero-phone">{business.phone}</a></div>
 <p class="hero-note">Family roots since 1981 &middot; Master Plumber since 2007</p>
 </div>
-<figure class="hero-photo"><img src={sitePath(heroImage)} alt="Completed bathroom project with custom tile and plumbing fixtures" fetchpriority="high" />
-<figcaption><span>Care in every detail.</span><a href={sitePath("/gallery")}>Explore our work <span aria-hidden="true" class="link-arrow">&nearr;</span></a></figcaption></figure>
+{hero && <figure class="hero-photo"><img src={hero.src} alt={hero.alt} fetchpriority="high" />
+<figcaption><span>Care in every detail.</span><a href={sitePath("/gallery")}>Explore our work <span aria-hidden="true" class="link-arrow">&nearr;</span></a></figcaption></figure>}
 </section>
 <div class="trust-strip"><span>Repairs & installations</span><span>Bathroom remodeling</span><span>Water heaters & boilers</span></div>
 <section class="project-feature">
 <div><p class="eyebrow">Made for everyday living</p>
 <h2>Small fixes.<br />Fresh starts.<br /><em>All the details.</em></h2><p>Whether you're updating a room or getting things working again, we'll help you understand your options and take the next step.</p>
 <a class="text-link" href="#services">Find the service you need <span aria-hidden="true" class="link-arrow">&nearr;</span></a></div>
-<a class="project-card" href={sitePath("/gallery#bathrooms")}><img src={sitePath("/images/home/bathroom-12.jpg")} alt="Bathroom remodeling project" loading="lazy" /><span>Bathrooms, thoughtfully finished <span aria-hidden="true" class="link-arrow">&nearr;</span></span></a>
-<a class="project-card" href={sitePath("/gallery#kitchens")}><img src={sitePath("/images/home/kitchen-01.jpg")} alt="Kitchen plumbing project" loading="lazy" /><span>Better everyday spaces <span aria-hidden="true" class="link-arrow">&nearr;</span></span></a>
+{cards.map(photo => photo && (
+  <a class="project-card" href={sitePath(`/gallery#${photo.id}`)}>
+    <img src={photo.src} alt={photo.alt} loading="lazy" />
+    <span>{photo.id === "bathrooms" ? "Bathrooms, thoughtfully finished" : photo.id === "heating" ? "Heating systems" : photo.title} <span aria-hidden="true" class="link-arrow">&nearr;</span></span>
+  </a>
+))}
 </section>
