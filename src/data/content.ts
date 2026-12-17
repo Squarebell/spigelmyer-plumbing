@@ -225,6 +225,11 @@ export const galleryCategories = [
     description: "Tank and tankless water heater installs and replacements.",
   },
   {
+    id: "heating",
+    title: "Heating",
+    description: "Boilers, radiant floors and hot water heating systems.",
+  },
+  {
     id: "other",
     title: "Other Projects",
     description: "Additional plumbing and heating work from recent jobs.",

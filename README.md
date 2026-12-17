@@ -2,6 +2,17 @@
 
 ## [View the live website on GitHub Pages →](https://squarebell.github.io/spigelmyer-plumbing/)
 
+## [Manage gallery photos](https://squarebell.github.io/spigelmyer-plumbing/admin/)
+
+1. Select a gallery before adding photos to assign the entire batch, or choose All photos to get suggestions from filenames.
+2. Drag photos onto the page or choose Add photos. Check the selections and descriptions. Select multiple cards to move them together.
+3. Choose Review changes. Connect with a fine-grained GitHub token scoped to this repository with Contents read and write. Enter it only in the manager. Never commit it.
+4. Review the photos and choose Publish gallery. GitHub Pages rebuilds automatically. Disconnect when finished.
+
+The editor and published photos are public. GitHub controls who can publish. Drafts are lost on reload. Published files remain in Git history after removal. Use JPEG if your browser cannot read HEIC.
+
+## Project
+
 Astro website with Tailwind CSS. Business content lives in src/data/content.ts, sections in src/components, and shared styles in src/styles/global.css.
 
 ## Development
