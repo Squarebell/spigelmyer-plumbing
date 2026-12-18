@@ -7,10 +7,12 @@ import { business, navLinks } from "../data/content";
   class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-sm"
 >
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-    <a href={sitePath("/")} class="flex items-center gap-3">
+    <a href={sitePath("/")} class="brand-link flex items-center gap-3"
+      style={`--brand-image: url("${sitePath("/images/logos/logo-header.png")}")`}>
       <img
         src={sitePath("/images/logos/logo-header.png")}
         alt={business.name}
+        width="940" height="210"
         class="h-14 w-auto max-w-[70vw] object-contain md:h-18"
       />
     </a>
@@ -65,6 +67,41 @@ import { business, navLinks } from "../data/content";
     }
   </nav>
 </header>
+
+<style>
+  :global(html:has(.home-hero)) { scroll-padding-top: 142px; }
+  :global(body:has(.home-hero)) header > div {
+    max-width: 1440px;
+    padding: 2px 5%;
+  }
+  :global(body:has(.home-hero)) header > div > nav { gap: 1.3vw; }
+  :global(body:has(.home-hero)) .brand-link {
+    position: relative;
+    width: min(41vw, 590px);
+    margin-left: -.6vw;
+  }
+  :global(body:has(.home-hero)) .brand-link img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+  }
+  /* Enlarge only the service line from the original 940 x 210 logo by 28%. */
+  :global(body:has(.home-hero)) .brand-link::after {
+    content: "";
+    position: absolute;
+    left: 20.81%;
+    top: 68.57%;
+    width: 49.02%;
+    height: 21.94%;
+    background: white var(--brand-image) 42.413793% 83.333333% / 261.111111% auto no-repeat;
+    pointer-events: none;
+  }
+  @media (max-width: 1023px) {
+    :global(body:has(.home-hero)) header > div { padding: 7px 12px; }
+    :global(body:has(.home-hero)) .brand-link { width: min(79vw, 510px); }
+    :global(html:has(.home-hero)) { scroll-padding-top: min(135px, calc(18vw + 22px)); }
+  }
+</style>
 
 <script>
   const btn = document.getElementById("mobile-menu-btn");
