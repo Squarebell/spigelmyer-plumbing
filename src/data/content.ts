@@ -30,20 +30,6 @@ export const about = {
 };
 
 
-export const partners = [
-  { name: "Crown Boiler", image: "/images/partners/crown.png" },
-  { name: "Grohe", image: "/images/partners/grohe.png" },
-  { name: "Navien", image: "/images/partners/navien.png" },
-  { name: "Rinnai", image: "/images/partners/rinnai.png" },
-  { name: "Water Commander", image: "/images/partners/water-commander.png" },
-];
-
-export const partnerLogos = partners.map((partner) => ({
-  src: partner.image,
-  alt: partner.name,
-}));
-
-
 export const galleryCategories = [
   {
     id: "bathrooms",
