@@ -12,11 +12,11 @@ const count = categories.reduce((sum, cat) => sum + cat.images.length, 0);
   </p>
 </div>
 
-<nav class="sticky top-[72px] z-40 border-y border-brand-blue/10 bg-white/95 backdrop-blur-sm"
+<nav class="sticky top-20 md:top-24 z-40 border-y border-brand-blue/10 bg-white/95 backdrop-blur-sm"
   aria-label="Gallery categories">
-  <div class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3">
+  <div class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-2 sm:px-5 py-3">
     {categories.map(cat => (
-      <a href={`#${cat.id}`} class="shrink-0 rounded-full border border-brand-blue/20 px-4 py-2 text-sm font-medium text-brand-blue transition hover:bg-brand-blue hover:text-white">
+      <a href={`#${cat.id}`} class="shrink-0 rounded-full border border-brand-blue/20 px-2 sm:px-4 py-2 text-sm font-medium text-brand-blue transition hover:bg-brand-blue hover:text-white">
         {cat.title}<span class="ml-2 tabular-nums opacity-80">{cat.images.length}</span>
       </a>
     ))}
@@ -25,7 +25,7 @@ const count = categories.reduce((sum, cat) => sum + cat.images.length, 0);
 
 <div class="mx-auto max-w-6xl divide-y divide-brand-blue/15 px-5 pb-8">
   {categories.map(cat => (
-    <section id={cat.id} aria-labelledby={`title-${cat.id}`} class:list={["scroll-mt-10", cat.images.length ? "py-9 md:py-12" : "py-5"]}>
+    <section id={cat.id} aria-labelledby={`title-${cat.id}`} class:list={["scroll-mt-16", cat.images.length ? "py-9 md:py-12" : "py-5"]}>
       <div class="flex items-center justify-between gap-3">
         <h2 id={`title-${cat.id}`} class:list={["font-medium text-brand-blue", cat.images.length ? "text-3xl md:text-4xl" : "text-xl"]}>{cat.title}</h2>
         <span class="text-right text-sm text-gray-600">

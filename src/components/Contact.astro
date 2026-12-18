@@ -1,5 +1,5 @@
 ---
-import { business, quoteJobTypes } from "../data/content";
+import { business } from "../data/content";
 
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
 ---
@@ -9,7 +9,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
     <h2 class="section-heading">Let's take care of your home.</h2>
     <p class="section-subheading">
       Have a question or a project in mind? Call, text, or leave a message. Fields marked * are required.
-      {!web3formsKey && " Both forms open a draft in your email app. Review it and press Send there."}
+      {!web3formsKey && " This form opens a draft in your email app. Review it and press Send there."}
     </p>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-3">
@@ -37,7 +37,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
         </div>
       </div>
 
-      <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm lg:col-span-1">
+      <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm lg:col-span-2">
         <h3 class="font-semibold text-gray-900">Contact Form</h3>
         <form method="post" data-email={business.email} id="contact-form" class="mt-4 space-y-4">
           <input type="hidden" name="access_key" value={web3formsKey} />
@@ -65,41 +65,6 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
         </form>
       </div>
 
-      <div class="rounded-xl border-2 border-brand-orange/30 bg-orange-50 p-6 shadow-sm lg:col-span-1">
-        <h3 class="font-semibold text-gray-900">Request a Quote</h3>
-        <p class="mt-1 text-sm text-gray-600">Tell us about your project and we'll get back to you.</p>
-        <form method="post" data-email={business.email} id="quote-form" class="mt-4 space-y-4">
-          <input type="hidden" name="access_key" value={web3formsKey} />
-          <input type="hidden" name="subject" value="Quote Request - Spigelmyer Plumbing" />
-          <input type="checkbox" name="botcheck" class="hidden" style="display:none" />
-
-          <div>
-            <label for="quote-name" class="form-label">Name *</label>
-            <input type="text" id="quote-name" name="name" autocomplete="name" required class="form-input" />
-          </div>
-          <div>
-            <label for="quote-phone" class="form-label">Phone *</label>
-            <input type="tel" id="quote-phone" name="phone" autocomplete="tel" required class="form-input" />
-          </div>
-          <div>
-            <label for="quote-email" class="form-label">Email</label>
-            <input type="email" id="quote-email" name="email" autocomplete="email" class="form-input" />
-          </div>
-          <div>
-            <label for="quote-type" class="form-label">Job Type *</label>
-            <select id="quote-type" name="job_type" required class="form-input">
-              <option value="">Select a job type...</option>
-              {quoteJobTypes.map((type) => <option value={type}>{type}</option>)}
-            </select>
-          </div>
-          <div>
-            <label for="quote-description" class="form-label">Project Description *</label>
-            <textarea id="quote-description" name="message" rows="3" required class="form-input" placeholder="Brief description of your project or issue"></textarea>
-          </div>
-          <div id="quote-result" role="status" aria-live="polite" class="hidden rounded-lg p-3 text-sm"></div>
-          <button type="submit" class="btn-primary w-full">{web3formsKey ? "Request Quote" : "Open Email Draft"}</button>
-        </form>
-      </div>
     </div>
   </div>
 </section>
@@ -115,7 +80,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
       if (!accessKey) {
         const fields = new FormData(form);
         const subject = encodeURIComponent(String(fields.get("subject")));
-        const lines = ["name", "phone", "email", "job_type", "message"]
+        const lines = ["name", "phone", "email", "message"]
           .filter((key) => fields.get(key))
           .map((key) => {
             const input = form.elements.namedItem(key) as HTMLInputElement;
@@ -162,11 +127,10 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = formId === "contact-form" ? "Send Message" : "Request Quote";
+        btn.textContent = "Send Message";
       }
     });
   }
 
   handleFormSubmit("contact-form", "contact-result");
-  handleFormSubmit("quote-form", "quote-result");
 </script>

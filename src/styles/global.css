@@ -65,15 +65,11 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: #
 .project-card img { width: 100%; height: 360px; object-fit: cover; border-radius: 6px; }
 .project-card > span { display: block; padding-top: 16px; font-size: .9rem; font-weight: 600; }
 #about { background: #e9ede5; }
-#services { background: #f8f6f0; }
 #service-area { background: #edf0ec; }
 #contact { background: #ece6dc; }
-#resources .grid a { background: transparent; border: 0; border-bottom: 1px solid #d7ddd7; border-radius: 0; box-shadow: none; }
 #contact > div > .grid { align-items: start; }
-#contact .bg-orange-50 { background: #fffdf8; border: 1px solid #c7bcab; }
 .skip-link { position: fixed; left: 16px; top: -100px; z-index: 200; background: white; padding: 14px; }
 .skip-link:focus { top: 16px; }
-header img { max-width: 200px; height: auto !important; }
 @media (max-width: 1023px) { .home-hero { gap: 28px; padding: 36px 24px; } .hero-photo > img { height: 440px; } .project-feature { gap: 24px; } }
 @media (max-width: 767px) {
 .home-hero { grid-template-columns: 1fr; padding: 36px 20px; }
@@ -83,7 +79,6 @@ header img { max-width: 200px; height: auto !important; }
 .project-feature { grid-template-columns: 1fr; padding: 64px 20px; }
 .project-card img { height: 340px; }
 .trust-strip { gap: 14px; font-size: .8rem; text-align: center; }
-header img { max-width: 190px; }
 }
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
@@ -97,7 +92,6 @@ html { scroll-behavior: auto; }
 .hero-photo figcaption a { flex-shrink: 0; font-weight: 600; }
 .hero-description, .section-subheading, .hero-note { text-wrap: pretty; }
 .section-heading { line-height: 1.12; text-wrap: balance; }
-.service-card:hover { border-color: #8a9da5; }
 #mobile-menu { max-height: calc(100dvh - 155px); overflow-y: auto; }
 @media (max-width: 767px) {
   html { scroll-padding-bottom: 86px; }

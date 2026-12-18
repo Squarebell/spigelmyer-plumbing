@@ -109,11 +109,11 @@ async function run(task) {
 }
 
 function suggest(name) {
-  if (/water[ _-]?heater|tankless/i.test(name)) return "water-heaters";
+  if (/water[ _-]?heater|tankless/i.test(name)) return "heating";
   if (/boiler|radiant|heating/i.test(name)) return "heating";
   if (/bath|shower|toilet|vanity/i.test(name)) return "bathrooms";
-  if (/kitchen|dishwasher/i.test(name)) return "kitchens";
-  if (/laundry|washer|dryer/i.test(name)) return "laundry";
+  if (/kitchen|dishwasher/i.test(name)) return "other";
+  if (/laundry|washer|dryer/i.test(name)) return "other";
   return "";
 }
 async function optimize(file) {

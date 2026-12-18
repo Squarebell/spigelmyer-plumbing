@@ -10,10 +10,8 @@ export const business = {
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
   { label: "Gallery", href: "/gallery" },
   { label: "Service Area", href: "/#service-area" },
-  { label: "Resources", href: "/#resources" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -31,162 +29,6 @@ export const about = {
   ],
 };
 
-
-export const services = [
-  {
-    title: "Faucets & Fixtures",
-    subtitle: "Sales, service, repairs, and installation",
-    items: [
-      "Toilets",
-      "Bidets and Bidet Toilet Seats",
-      "Lavatory and Kitchen Faucets",
-      "Lavatory, Kitchen, and Laundry Sinks",
-      "Tub and Shower Valves",
-      "Showerheads, Rain Heads, Body Sprays, and Hand Sprays",
-      "Whirlpool & Soaking Tubs",
-      "Shower Bases",
-      "Shower Enclosures",
-      "Shower Doors",
-      "Shower Steam Generators",
-    ],
-  },
-  {
-    title: "Pumps",
-    items: [
-      "Primary Sump Pumps",
-      "Water-Powered Backup Pump Systems",
-      "Sewer Ejector Pumps",
-      "Laundry Pumps",
-      "Hot Water Recirculating Pumps",
-      "Condensate Pumps",
-    ],
-  },
-  {
-    title: "Water Heaters",
-    items: [
-      "Gas and Electric Units",
-      "Natural Draft, Power Vent, and Direct Vent",
-      "Residential Tank Models",
-      "Residential Tankless Models",
-      "Commercial Tank and Tankless Models",
-    ],
-  },
-  {
-    title: "Water Filters",
-    items: ["Whole House", "Point of Use", "Ice Maker", "Reverse Osmosis"],
-  },
-  {
-    title: "Garbage Disposers",
-    items: [],
-  },
-  {
-    title: "Water Piping & Repairs",
-    items: [
-      "Increase water pressure throughout the home",
-      "Replace rusting galvanized piping with copper",
-      "Reroute piping to prevent frozen pipes",
-      "Install new water service from the city water main to your home",
-    ],
-  },
-  {
-    title: "Waste Piping & Repairs",
-    subtitle: "Soil stack replacement",
-    items: [],
-  },
-  {
-    title: "Gas Piping",
-    items: [
-      "Leak detection and repairs",
-      "Replacement of appliance connectors that do not meet code",
-      "New lines for barbecue grills, fireplaces, and cooktops",
-      "Fireplace log lighters",
-      "Gas log sets",
-    ],
-  },
-  {
-    title: "Heating",
-    subtitle: "Hot water heating",
-    items: [
-      "Boiler replacement",
-      "Boiler servicing",
-      "Radiant heat",
-      "Installation or replacement of hot water radiators",
-      "High-efficiency boiler installations",
-    ],
-  },
-];
-
-export const resources = [
-  {
-    name: "Grohe",
-    url: "https://www.groheamerica.com",
-    description: "Our favorite brand of faucets",
-  },
-  {
-    name: "Delta Faucet",
-    url: "https://www.deltafaucet.com",
-    description: "Quality faucets and fixtures",
-  },
-  {
-    name: "Kohler",
-    url: "https://www.kohler.com",
-    description: "Fixtures and plumbing products",
-  },
-  {
-    name: "Gerber",
-    url: "https://www.gerberonline.com",
-    description: "Toilets",
-  },
-  {
-    name: "Water Commander",
-    url: "https://www.watercommander.com",
-    description: "Water-powered backup sump pumps",
-  },
-  {
-    name: "Ferguson",
-    url: "https://www.ferguson.com",
-    description: "Local showroom for bathroom fixtures",
-  },
-  {
-    name: "Addesso MGW",
-    url: "https://www.addessomgw.com",
-    description: "Local granite, marble, and tile supplier for bathroom remodels",
-  },
-  {
-    name: "D.F. Meyer Inc.",
-    url: "https://www.dfmeyerinc.com",
-    description: "Custom millwork, historic renovations, and general contracting",
-  },
-  {
-    name: "Energy Star",
-    url: "https://www.energystar.gov",
-    description: "Information on energy rebates from the government",
-  },
-  {
-    name: "Navien",
-    url: "https://www.navienamerica.com",
-    description: "Tankless water heaters we recommend",
-  },
-  {
-    name: "Rinnai",
-    url: "https://www.rinnai.com",
-    description: "High-efficiency tankless water heaters and boilers",
-  },
-  {
-    name: "Crown Boiler",
-    url: "https://www.crownboiler.com",
-    description: "The boiler manufacturer we use most often",
-  },
-];
-
-export const quoteJobTypes = [
-  "Bathroom Remodel",
-  "Water Heater",
-  "Tankless Water Heater",
-  "Heating / Boiler",
-  "Repair",
-  "Other",
-];
 
 export const partners = [
   { name: "Crown Boiler", image: "/images/partners/crown.png" },
@@ -209,28 +51,13 @@ export const galleryCategories = [
     description: "Full bathroom remodels, tile, fixtures, and custom shower installations.",
   },
   {
-    id: "kitchens",
-    title: "Kitchens",
-    description: "Kitchen plumbing, faucets, sinks, and fixture upgrades.",
-  },
-  {
-    id: "laundry",
-    title: "Laundry Rooms",
-    description: "Laundry room plumbing, utility sinks, and drain installations.",
-  },
-  {
-    id: "water-heaters",
-    title: "Water Heaters",
-    description: "Tank and tankless water heater installs and replacements.",
-  },
-  {
     id: "heating",
     title: "Heating",
-    description: "Boilers, radiant floors and hot water heating systems.",
+    description: "Boilers, radiant floors, and water heaters.",
   },
   {
     id: "other",
-    title: "Other Projects",
+    title: "Other",
     description: "Additional plumbing and heating work from recent jobs.",
   },
 ];
